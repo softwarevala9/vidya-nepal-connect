@@ -5,9 +5,9 @@ export type Lang = "np" | "en";
 type Dict = Record<string, { np: string; en: string }>;
 
 export const dict: Dict = {
-  "app.name": { np: "विद्या ईआरपी", en: "Vidya ERP" },
-  "app.school": { np: "श्री हिमालय आदर्श माध्यमिक विद्यालय", en: "Shree Himalaya Adarsha Secondary School" },
-  "app.tagline": { np: "नेपालको आधुनिक विद्यालय व्यवस्थापन प्रणाली", en: "Nepal's modern school management platform" },
+  "app.name": { np: "School Pro", en: "School Pro" },
+  "app.school": { np: "School Pro Academy", en: "School Pro Academy" },
+  "app.tagline": { np: "A modern school management platform", en: "A modern school management platform" },
   "nav.dashboard": { np: "ड्यासबोर्ड", en: "Dashboard" },
   "nav.admissions": { np: "भर्ना", en: "Admissions" },
   "nav.students": { np: "विद्यार्थी", en: "Students" },
@@ -69,10 +69,10 @@ export const dict: Dict = {
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (key: string) => string };
 
-const I18nContext = createContext<Ctx>({ lang: "np", setLang: () => {}, t: (k) => k });
+const I18nContext = createContext<Ctx>({ lang: "en", setLang: () => {}, t: (k) => k });
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>("np");
+  const [lang, setLang] = useState<Lang>("en");
   const t = useCallback((key: string) => dict[key]?.[lang] ?? key, [lang]);
   const value = useMemo(() => ({ lang, setLang, t }), [lang, t]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

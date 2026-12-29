@@ -3,7 +3,6 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   Bell,
   ChevronLeft,
-  Languages,
   LogOut,
   Menu,
   Moon,
@@ -35,7 +34,6 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 function Brand({ collapsed }: { collapsed: boolean }) {
-  const { lang } = useI18n();
   return (
     <Link to="/" className="flex items-center gap-3 px-4 py-5">
       <span className="grid size-10 shrink-0 place-items-center rounded-xl gradient-hero text-lg shadow-glow">
@@ -44,10 +42,10 @@ function Brand({ collapsed }: { collapsed: boolean }) {
       {!collapsed && (
         <span className="min-w-0">
           <span className="block truncate text-sm font-bold text-sidebar-foreground">
-            {lang === "np" ? "विद्या ईआरपी" : "Vidya ERP"}
+            School Pro
           </span>
           <span className="np block truncate text-[11px] text-sidebar-foreground/60">
-            {lang === "np" ? school.nameNp : school.name}
+            {school.name}
           </span>
         </span>
       )}
@@ -105,37 +103,8 @@ function NavList({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: (
   );
 }
 
-function LanguageSwitcher() {
-  const { lang, setLang } = useI18n();
-  return (
-    <div className="flex items-center rounded-full border border-border bg-card p-0.5">
-      <button
-        type="button"
-        onClick={() => setLang("np")}
-        className={cn(
-          "np rounded-full px-2.5 py-1 text-xs font-semibold transition-colors",
-          lang === "np" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
-        )}
-      >
-        नेपाली
-      </button>
-      <button
-        type="button"
-        onClick={() => setLang("en")}
-        className={cn(
-          "rounded-full px-2.5 py-1 text-xs font-semibold transition-colors",
-          lang === "en" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
-        )}
-      >
-        EN
-      </button>
-    </div>
-  );
-}
-
-/** Small live school scene that follows Nepal local time. */
+/** Small live school scene that follows the visitor's local time. */
 function DayScene() {
-  const { lang } = useI18n();
   const [hour, setHour] = useState(() => new Date().getHours());
   useEffect(() => {
     const id = setInterval(() => setHour(new Date().getHours()), 60_000);
@@ -146,16 +115,13 @@ function DayScene() {
   return (
     <div className="hidden items-center gap-2 rounded-full border border-border bg-card/70 py-1 pr-3 pl-1.5 2xl:flex">
       <SchoolScene phase={phase} height={30} className="w-24 rounded-full" />
-      <span className="np text-[11px] font-semibold text-muted-foreground">
-        {lang === "np" ? meta.np : meta.en}
-      </span>
+      <span className="text-[11px] font-semibold text-muted-foreground">{meta.en}</span>
     </div>
   );
 }
 
 /** Role switcher — every role sees only the modules it owns. */
 function RoleSwitcher() {
-  const { lang } = useI18n();
   const { user, signInAs } = useAuth();
   const role: Role = user?.role ?? "principal";
   const current = roleLabels[role];
@@ -167,16 +133,16 @@ function RoleSwitcher() {
           className="hidden items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-accent sm:flex"
         >
           <span aria-hidden>{current.emoji}</span>
-          <span className="np">{lang === "np" ? current.np : current.en}</span>
+          <span>{current.en}</span>
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuLabel>{lang === "np" ? "भूमिका बदल्नुहोस्" : "Switch role"}</DropdownMenuLabel>
+        <DropdownMenuLabel>Switch role</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {(Object.keys(roleLabels) as Role[]).map((r) => (
           <DropdownMenuItem key={r} onSelect={() => signInAs(r)}>
             <span aria-hidden>{roleLabels[r].emoji}</span>
-            <span className="np">{lang === "np" ? roleLabels[r].np : roleLabels[r].en}</span>
+            <span>{roleLabels[r].en}</span>
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
@@ -225,7 +191,6 @@ function NotificationBell() {
 }
 
 function UserMenu() {
-  const { lang } = useI18n();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -236,32 +201,32 @@ function UserMenu() {
           </Avatar>
           <span className="hidden text-left leading-tight sm:block">
             <span className="np block text-xs font-semibold">
-              {lang === "np" ? school.principalNp : school.principal}
+              {school.principal}
             </span>
             <span className="block text-[10px] text-muted-foreground">
-              {lang === "np" ? "प्रधानाध्यापक" : "Principal"}
+              Principal
             </span>
           </span>
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuLabel>{lang === "np" ? "मेरो खाता" : "My account"}</DropdownMenuLabel>
+        <DropdownMenuLabel>My account</DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
           <Link to="/settings">
-            <Settings className="size-4" /> {lang === "np" ? "सेटिङ" : "Settings"}
+            <Settings className="size-4" /> Settings
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link to="/teacher-portal">👩‍🏫 {lang === "np" ? "शिक्षक पोर्टल" : "Teacher portal"}</Link>
+          <Link to="/teacher-portal">👩‍🏫 Teacher portal</Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link to="/parent-portal">👨‍👩‍👧 {lang === "np" ? "अभिभावक पोर्टल" : "Parent portal"}</Link>
+          <Link to="/parent-portal">👨‍👩‍👧 Parent portal</Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild className="text-destructive focus:text-destructive">
           <Link to="/login">
-            <LogOut className="size-4" /> {lang === "np" ? "लगआउट" : "Sign out"}
+            <LogOut className="size-4" /> Sign out
           </Link>
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -286,7 +251,7 @@ function ThemeToggle() {
 export function AppShell({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   return (
@@ -309,7 +274,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-sidebar-accent px-3 py-2 text-xs font-semibold text-sidebar-accent-foreground transition-colors hover:bg-sidebar-primary hover:text-sidebar-primary-foreground"
           >
             <ChevronLeft className={cn("size-4 transition-transform", collapsed && "rotate-180")} />
-            {!collapsed && (lang === "np" ? "साँघुरो बनाउनुहोस्" : "Collapse")}
+            {!collapsed && "Collapse"}
           </button>
           {!collapsed && <PoweredBy tone="dark" className="mt-3" />}
         </div>
@@ -358,7 +323,6 @@ export function AppShell({ children }: { children: ReactNode }) {
               <DayScene />
               <DateStamp className="hidden xl:flex" />
               <RoleSwitcher />
-              <LanguageSwitcher />
               <ThemeToggle />
               <NotificationBell />
               <UserMenu />
@@ -366,9 +330,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
           <div className="flex items-center justify-between gap-2 border-t border-border px-4 py-2 xl:hidden">
             <DateStamp />
-            <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
-              <Languages className="size-3" /> {lang === "np" ? "नेपाली" : "English"}
-            </span>
+            <span className="text-[11px] font-medium text-muted-foreground">English</span>
           </div>
         </header>
 
